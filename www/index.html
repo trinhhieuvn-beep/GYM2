@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GYM · Sức khoẻ & Tập luyện</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0c1d">
+<script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+ <header class="hd"><div class="hd-l"><div class="hd-logo">G</div><div><div class="hd-hi" id="hello">Xin chào 👋</div><div class="hd-d" id="today"></div></div></div><div class="hd-act"><button type="button" class="z-bell ib" data-a="zbell" aria-label="Thông báo">🔔<span class="z-badge" id="hdr-badge" hidden>1</span></button><button type="button" class="ib" data-a="gear" aria-label="Mục tiêu &amp; dữ liệu" title="Mục tiêu &amp; dữ liệu">⚙️</button></div></header>
+ <div class="c" id="notif-box" hidden style="border-color:rgba(255,45,85,.45)"><div class="row" style="margin-bottom:6px"><b>🔔 Thông báo</b><button type="button" class="lnk" data-a="zclear">Đánh dấu đã đọc</button></div><div id="notif-list"></div></div>
+
+ <div class="c" id="set" hidden>
+  <div class="g2">
+   <div><label>Cân nặng mục tiêu (kg)</label><input id="gw" type="number" step="0.1" inputmode="decimal"></div>
+   <div><label>Mỡ mục tiêu (%)</label><input id="gf" type="number" step="0.1" inputmode="decimal"></div>
+   <div><label>Buổi tập / tuần</label><input id="gs" type="number" inputmode="numeric"></div>
+   <div><label>Chiều cao (cm)</label><input id="gh" type="number" inputmode="numeric"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-a="goals">Lưu mục tiêu</button></div>
+  <label>Sao lưu & Khôi phục (hỗ trợ lưu / chọn file từ Google Drive)</label>
+  <div class="g2" style="margin-bottom:8px">
+   <button type="button" class="btn s" data-a="bkfile">☁️ Lưu Backup (.json)</button>
+   <button type="button" class="btn s" data-a="rsfile">📂 Khôi phục từ file</button>
+  </div>
+  <details class="help-n"><summary>🔔 Không nghe báo hết giờ nghỉ khi ra ngoài app?</summary>
+   <ol>
+    <li>Cho phép <b>Thông báo</b> của GYM khi app hỏi (hoặc Cài đặt → Ứng dụng → GYM → Thông báo → Bật).</li>
+    <li>Bật <b>Báo thức &amp; lời nhắc</b>: Cài đặt → Ứng dụng → GYM → Báo thức &amp; lời nhắc → Cho phép. Thiếu quyền này thông báo có thể trễ vài phút.</li>
+    <li>Tắt tiết kiệm pin cho GYM: Cài đặt → Ứng dụng → GYM → Pin → <b>Không hạn chế</b>. Xiaomi/Redmi: bật thêm <b>Tự khởi động</b>. Oppo/Realme/Vivo: cho phép <b>chạy nền</b>.</li>
+    <li>Không để máy ở chế độ <b>Không làm phiền</b> khi tập, hoặc thêm GYM vào ngoại lệ.</li>
+   </ol>
+   <button type="button" class="btn s" data-a="resttest" style="width:100%">Gửi thử thông báo sau 8 giây</button>
+  </details>
+  <input id="rs-file" type="file" accept=".json,application/json" hidden>
+  <div class="mut" id="bk-status" style="margin-bottom:8px"></div>
+  <details><summary class="mut" style="font-size:12px">Sao lưu thủ công bằng JSON</summary>
+   <textarea id="imp" rows="3" style="margin-top:6px"></textarea>
+   <div class="row" style="margin-top:8px;justify-content:flex-start"><button class="btn s" data-a="exp">Xuất</button><button class="btn s" data-a="imp">Nhập</button></div>
+  </details>
+ </div>
+
+ <section class="tab on" id="t-home">
+  <div class="hero" id="hh"></div>
+  <div class="qa">
+   <button type="button" class="qa-b pri" data-t="wo"><span class="qa-i">🏋️</span><b>Bắt đầu tập</b></button>
+   <button type="button" class="qa-b" data-t="body" data-open="bd"><span class="qa-i">📷</span><b>Thêm lần đo</b></button>
+  </div>
+  <div class="c wk" id="hw"></div>
+  <div class="strip" id="hs"></div>
+  <div class="c tr-c"><div class="row"><b>Xu hướng</b>
+   <select id="hm" class="pill"><option value="weight">Cân nặng (kg)</option><option value="bodyFat">Mỡ (%)</option><option value="muscle">Cơ (%)</option><option value="bodyWater">Nước (%)</option><option value="visceralFat">Mỡ nội tạng</option><option value="bmr">BMR (kcal)</option></select></div><div id="hc"></div></div>
+ </section>
+
+ <section class="tab" id="t-body">
+  <div class="c"><details id="bd-view"><summary class="row" style="margin-bottom:0"><span style="display:flex;align-items:center;gap:6px"><b id="bt">Lần đo mới nhất</b><span class="mut" id="bt-sub" style="font-weight:400"></span></span><span style="display:flex;align-items:center;gap:6px"><span id="bs"></span><span class="mut" id="bd-chev">▾</span></span></summary><div class="mg" id="bm" style="margin-top:10px"></div></details></div>
+  <div class="c"><details id="bd"><summary>+ Thêm lần đo MovingLife</summary><div style="margin-top:10px"><label>Tải ảnh chụp báo cáo MovingLife để tự điền các chỉ số</label><input id="ml-img" type="file" accept="image/*" multiple hidden><button class="btn s" data-a="pick" style="width:100%">Chọn ảnh báo cáo</button><div class="mut" id="us" style="margin-top:6px"></div></div><div class="g2" id="bf" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn" data-a="saveml">Lưu lần đo</button></div></details></div>
+  <div class="c" id="weigh-rem-card"></div>
+  <div class="c"><b>Lịch sử đo</b><div id="bh"></div></div>
+ </section>
+
+ <section class="tab" id="t-wo">
+  <div class="c">
+   
+   <div id="wo-gp-hdr"></div><datalist id="gl-names"></datalist>
+   <div id="ss" style="margin-top:8px"></div><div id="rt-box"></div><details class="xs" id="ad" hidden open><summary><b>+ Thêm bài tập vào nhóm</b></summary><div style="padding:0 10px 10px"><div id="ex-dd-wrap"></div><div class="row" style="gap:6px;margin:0"><input id="wn" list="wl-names" placeholder="Tên bài tập, VD: Squat"><datalist id="wl-names"></datalist><button class="btn" data-a="addex" style="flex:none">Thêm</button></div></div></details>
+   
+   <div id="fr" style="margin-top:8px"></div>
+  </div>
+  <div class="c"><div class="row"><b>Nhật ký</b><span class="mut" id="ws"></span></div><div class="row" style="gap:6px;margin-bottom:6px"><input id="wq" placeholder="Tìm theo tên bài tập" style="flex:1"><button class="btn s" id="wcal-btn" type="button" style="flex:none;padding:0 12px;font-size:13px">📅 Lịch</button><button class="btn s" id="wfd-clr" type="button" hidden style="flex:none;padding:0 10px">×</button></div><div id="wcal" hidden></div><div id="wl"></div></div>
+ </section>
+
+ <section class="tab" id="t-pr">
+  <div class="c"><div class="mut" style="margin-bottom:5px">Chọn nhóm cơ hoặc bài tập để xem biểu đồ & lịch sử đầy đủ:</div><div id="pr-chips" class="chips" style="margin-bottom:8px"></div><div class="row"><select id="pe" style="max-width:52%"></select><select id="pm"><option value="w">Tạ tối đa</option><option value="e">e1RM ước tính</option><option value="v">Khối lượng (kg)</option><option value="r">Tổng số lần / rep</option><option value="s">Số set / buổi</option></select></div><div class="mut" id="pd" style="margin-bottom:6px"></div><div id="pc"></div><div id="pr-hist" style="margin-top:10px"></div></div>
+  <div class="c"><b>Kỷ lục cá nhân</b><div id="pr"></div></div>
+ </section>
+</div>
+<nav><button class="on" data-t="home">Tổng quan</button><button data-t="body">Chỉ số<span class="z-badge" id="nav-badge" hidden>1</span></button><button data-t="wo">Tập luyện</button><button data-t="pr">Tiến triển</button></nav>
+<div id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

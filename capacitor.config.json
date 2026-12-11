@@ -1,0 +1,10 @@
+{
+  "appId": "com.gym.suckhoetapluyen",
+  "appName": "GYM",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#a6f23c"
+    }
+  }
+}

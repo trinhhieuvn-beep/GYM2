@@ -1,0 +1,8 @@
+{
+  "name": "GYM · Sức khoẻ & Tập luyện",
+  "short_name": "GYM",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0c1d",
+  "theme_color": "#0f0c1d"
+}
